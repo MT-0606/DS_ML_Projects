@@ -1,10 +1,10 @@
 # Yelp Rating Linear Regression Project
 
-This project explores whether Yelp business ratings can be predicted from business, review, user, tip, photo, and check-in data. The main goal is to practice the full linear regression workflow: preparing data, selecting usable numeric features, examining correlations, training models, evaluating `R^2`, and interpreting which features are most useful for predicting Yelp `stars`.
+This project explores how well the following datasets affect Yelp business ratings: business, review, user, tip, photo, and check-in data. To achieve this goal, a linear regression workflow was implemented: such a task involved preparing data, selecting usable numeric features, examining correlations, training models, evaluating `R^2`, and interpreting which features are most useful for predicting Yelp `stars`.
 
 ## Project Overview
 
-The raw data comes from several Yelp JSON files. Each file describes a different part of the Yelp ecosystem, including businesses, reviews, users, tips, photos, and check-ins. These tables can be combined because they share the `business_id` column, which identifies the business connected to each row of information.
+The raw data can be found in several Yelp JSON files. Each file describes a different part of the Yelp ecosystem, including businesses, reviews, users, tips, photos, and check-ins. These tables can be combined because they share the `business_id` column, which identifies the business connected to each row of information.
 
 After merging the data, columns that were not directly useful for linear regression were removed. This included identifiers, raw text fields, location labels, timestamps, dictionaries, and other non-numeric values such as `address`, `business_id`, `categories`, `city`, `hours`, `name`, `postal_code`, `state`, and `time`.
 
@@ -22,9 +22,7 @@ After merging the data, columns that were not directly useful for linear regress
 
 ## Key Correlations
 
-The feature with the strongest positive correlation to Yelp rating was `average_review_sentiment`. This makes intuitive sense: businesses with more positive review language tend to have higher star ratings.
-
-The strongest negative relationship was with `average_review_length`. One possible interpretation is that longer reviews may be more likely to include detailed complaints or mixed experiences, though correlation alone does not prove causation.
+The feature with the strongest positive correlation to Yelp rating was `average_review_sentiment`. This makes intuitive sense: reviewers with good things to say are more likely than not to give a restaurant a high ranking. Meanwhile, the strongest negative relationship was with `average_review_length`. One possible interpretation is that longer reviews are usually more detailed, containing nuanced and even critical views of the establishment.
 
 The three features most closely examined against `stars` were:
 
@@ -39,9 +37,9 @@ The first model used only `average_review_length` and `average_review_age`. Its 
 - Training `R^2`: `0.0825`
 - Test `R^2`: `0.0808`
 
-These values are very low, meaning those two features alone explain only a small amount of the variation in Yelp ratings.
+As you can see, these values are very low. This indicates that those two features alone cannot accurately predict Yelp ratings.
 
-Additional feature sets performed better:
+Additional feature sets, on the other hand, were far more reliable in predicting Yelp ratings:
 
 | Feature Set | Training R^2 | Test R^2 |
 | --- | ---: | ---: |
@@ -67,7 +65,7 @@ The DataFrames share the `business_id` feature. This makes sense because reviews
 
 **What features best correlate, both positively and negatively, with Yelp rating?**
 
-`average_review_sentiment` had the strongest positive correlation with Yelp rating. `average_review_length` had one of the strongest negative correlations.
+The `average_review_sentiment` feature had the strongest positive correlation with Yelp rating. The `average_review_length` feature, on the other hand, had one of the strongest negative correlations.
 
 **Why does `average_review_sentiment` correlate so well with Yelp rating?**
 
