@@ -10,7 +10,7 @@ and drug use predict relationship status?
 
 ## Results
 
-The dataset is strongly imbalanced: more than 92% of users report being
+The dataset is strongly imbalanced: more than 93% of users report being
 single. A majority-class baseline achieved high overall accuracy but only
 25% balanced accuracy.
 
@@ -25,17 +25,17 @@ was sufficiently reliable for practical prediction.
 - `date-a-scientist.ipynb` — complete analysis and model development
 - `Date-A-Scientist-Presentation.pptx` — project presentation
 - `DATE-A-SCIENTIST/` — exported presentation slides
-- `*.jpg` — exploratory-analysis visualizations
+- `*.jpg` — exploratory-analysis visualisations
 
 ## Dataset
 
-The analysis uses `profiles.csv`, containing anonymized historical OKCupid
+The analysis uses `profiles.csv`, containing anonymised historical OKCupid
 profile records.
 
 The dataset is not stored directly in the Git repository because its size
 exceeds GitHub's 100 MiB limit.
 
-[Download profiles.csv from the latest GitHub release](https://github.com/MT-0606/DS_ML_Projects/releases/latest/download/profiles.csv)
+[Download profiles.csv from the latest GitHub release](https://github.com/MT-0606/DS_ML_Projects/releases/tag/capstone-dataset)
 
 After downloading, place the file in the repository root:
 
